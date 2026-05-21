@@ -1,66 +1,11 @@
 import Link from "next/link";
-import { FiArrowRight, FiCheckCircle, FiLayers, FiShield } from "react-icons/fi";
 import Header from "./componentes/header";
 import Footer from "./componentes/footer";
 
-const featureIcons = [FiCheckCircle, FiLayers, FiShield];
-
 export default function Home() {
   return (
-    <div className="site-frame flex min-h-screen flex-col">
-      <Header />
-
-      <main className="site-main">
-        <div className="shell page-space">
-          <section className="hero-panel">
-            <div className="hero-grid">
-              <div className="hero-copy">
-                <span className="hero-badge">Versao 7</span>
-                <h1 className="hero-title">Uma leitura mais humana e editorial, com calor visual e composicao ampla.</h1>
-                <p className="soft-copy mt-5 max-w-3xl text-base sm:text-lg">
-                  Nesta versao o sistema assume uma linguagem mais organica e contemporanea, com superficies claras, tons terrosos e hierarquia visual suave, sem alterar qualquer regra funcional.
-                </p>
-
-                <div className="hero-actions mt-8">
-                  <Link href="/sistema/paginas/curriculos" className="btn-primary">
-                    Entrar na lista
-                    <FiArrowRight />
-                  </Link>
-                  <Link href="/sistema/paginas/curriculos/novo" className="btn-secondary">
-                    Cadastrar novo perfil
-                  </Link>
-                </div>
-              </div>
-
-              <div className="hero-aside">
-                <article className="hero-highlight">
-                  <FiCheckCircle className="mb-4 h-5 w-5" />
-                  <strong>Editorial organico</strong>
-                  <p className="soft-copy m-0 text-sm">
-                    Todos os fluxos obrigatorios continuam preservados, apenas com nova apresentacao visual.
-                  </p>
-                </article>
-<article className="hero-highlight">
-                  <FiLayers className="mb-4 h-5 w-5" />
-                  <strong>Tons terrosos</strong>
-                  <p className="soft-copy m-0 text-sm">
-                    A camada de interface foi reorganizada para mudar percepcao e hierarquia sem mexer na regra de negocio.
-                  </p>
-                </article>
-<article className="hero-highlight">
-                  <FiShield className="mb-4 h-5 w-5" />
-                  <strong>Experiencia acolhedora</strong>
-                  <p className="soft-copy m-0 text-sm">
-                    Editorial, quente e com atmosfera mais humana.
-                  </p>
-                </article>
-              </div>
-            </div>
-          </section>
-        </div>
-      </main>
-
-      <Footer />
-    </div>
+    <div className="site-shell"><Header /><div className="main-pane"><main className="page-wrap">
+      <section className="rounded-3xl border border-stone-300 bg-white p-5"><div className="grid gap-6"><div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between"><div><span className="inline-flex rounded-full px-3 py-1 text-xs font-bold bg-stone-200 text-stone-800">TerraForma</span><h1 className="mt-4 text-4xl font-black text-slate-900">Sistema de trajetorias com navegação enxuta.</h1></div><Link href="/sistema/paginas/curriculos" className="rounded-md px-4 py-3 text-sm font-semibold bg-stone-700 hover:bg-stone-800 text-white">Entrar</Link></div><div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4"><div className="rounded-2xl bg-stone-50 p-4"><strong className="block text-slate-900">Cadastro</strong><p className="mt-2 text-sm text-slate-600">Formulario completo com validacao.</p></div><div className="rounded-2xl border border-stone-300 p-4"><strong className="block text-slate-900">Lista</strong><p className="mt-2 text-sm text-slate-600">Resumos dos candidatos cadastrados.</p></div><div className="rounded-2xl bg-stone-50 p-4"><strong className="block text-slate-900">Detalhes</strong><p className="mt-2 text-sm text-slate-600">Acesse a ficha completa do perfil.</p></div><div className="rounded-2xl border border-stone-300 p-4"><Link href="/sistema/paginas/curriculos/novo" className="text-sm font-semibold text-slate-900">Criar um novo perfil</Link></div></div></div></section>
+    </main><Footer /></div></div>
   );
 }

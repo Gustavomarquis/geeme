@@ -1,17 +1,23 @@
 import type { ButtonHTMLAttributes } from "react";
 
-type Variant = "primary" | "secondary" | "danger";
+type VariantG = "primary" | "secondary" | "danger";
 
-function getVariantClassName(variant: Variant) {
-  if (variant === "secondary") return "btn-secondary";
-  if (variant === "danger") return "btn-danger";
-  return "btn-primary";
-}
-
-type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
-  variant?: Variant;
+const classesG: Record<VariantG, string> = {
+  primary: "btn-primary",
+  secondary: "btn-secondary",
+  danger: "btn-danger",
 };
 
-export function Button({ className = "", variant = "primary", ...props }: ButtonProps) {
-  return <button className={`${getVariantClassName(variant)} ${className}`.trim()} {...props} />;
+type PropsG = ButtonHTMLAttributes<HTMLButtonElement> & {
+  variant?: VariantG;
+};
+
+function bindG(variant: VariantG, customClass: string) {
+  const partsG = [classesG[variant]];
+  if (customClass) partsG.push(customClass);
+  return partsG.join(" ").trim();
+}
+
+export function Button({ className = "", variant = "primary", ...props }: PropsG) {
+  return <button data-ui="button-7" className={bindG(variant, className)} {...props} />;
 }

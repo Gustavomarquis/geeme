@@ -8,13 +8,13 @@ const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"]
 
 export const metadata: Metadata = {
   title: "TerraForma Curriculos",
-  description: "Sistema academico de curriculos com visual editorial organico.",
+  description: "Sistema academico de curriculos com identidade editorial.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="pt-BR" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
-      <body suppressHydrationWarning={true} className="theme-v7 min-h-full antialiased">
+      <body suppressHydrationWarning={true} className="min-h-full antialiased">
         {children}
         <AppToaster />
       </body>
